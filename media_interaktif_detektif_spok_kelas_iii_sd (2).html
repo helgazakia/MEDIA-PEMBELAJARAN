@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detektif SPOK - Media Interaktif Bahasa Indonesia Kelas III SD</title>
+    <style>
+        :root {
+            --s-color: #2563eb;
+            --s-bg: #dbeafe;
+            --s-border: #93c5fd;
+            --p-color: #dc2626;
+            --p-bg: #fee2e2;
+            --p-border: #fca5a5;
+            --o-color: #16a34a;
+            --o-bg: #dcfce7;
+            --o-border: #86efac;
+            --k-color: #d97706;
+            --k-bg: #fef3c7;
+            --k-border: #fcd34d;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header & Navigasi */
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            font-size: 2rem;
+            background: #facc15;
+            color: #1e3a8a;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .brand h1 {
+            font-size: 1.45rem;
+            letter-spacing: 0.5px;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            color: #bfdbfe;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid transparent;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .nav-btn.active {
+            background: #facc15;
+            color: #1e3a8a;
+            border-color: #fef08a;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Legend Kode Warna Global */
+        .legend-bar {
+            background: white;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .badge-s { background: var(--s-bg); color: var(--s-color); border: 2px solid var(--s-border); }
+        .badge-p { background: var(--p-bg); color: var(--p-color); border: 2px solid var(--p-border); }
+        .badge-o { background: var(--o-bg); color: var(--o-color); border: 2px solid var(--o-border); }
+        .badge-k { background: var(--k-bg); color: var(--k-color); border: 2px solid var(--k-border); }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 22px auto;
+            padding: 0 20px;
+        }
+
+        .tab-section {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 26px 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed #cbd5e1;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: #1e3a8a;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .score-box {
+            background: #1e3a8a;
+            color: #facc15;
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        /* Tab 1: Materi & Pemodelan */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-card {
+            padding: 18px;
+            border-radius: 16px;
+            border-width: 3px;
+            border-style: solid;
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .info-card p {
+            font-size: 0.98rem;
+            line-height: 1.45;
+        }
+
+        .model-box {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .model-emoji {
+            font-size: 4rem;
+            margin-bottom: 8px;
+        }
+
+        .model-sentence {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+
+        .model-chunk {
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 3px solid #cbd5e1;
+            background: white;
+        }
+
+        .model-chunk:hover {
+            transform: scale(1.05);
+        }
+
+        .model-chunk small {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Tab 2: Detektif Kalimat (Sistem Acak Penuh) */
+        .game-illustration {
+            text-align: center;
+            font-size: 4.5rem;
+            margin: 8px 0;
+        }
+
+        .instruction-banner {
+            background: #eff6ff;
+            border-left: 6px solid #2563eb;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            line-height: 1.45;
+        }
+
+        .chunks-container {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+
+        .word-card {
+            padding: 18px 26px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            border-radius: 16px;
+            border: 3px solid #94a3b8;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 140px;
+            text-align: center;
+            position: relative;
+        }
+
+        .word-card.target-highlight {
+            border-color: #1e3a8a;
+            background: #fef9c3;
+            box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.55);
+            transform: translateY(-5px) scale(1.04);
+        }
+
+        .word-card .role-tag {
+            display: block;
+            font-size: 0.88rem;
+            margin-top: 8px;
+            padding: 3px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.85);
+        }
+
+        .target-badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e3a8a;
+            color: #facc15;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .role-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .role-btn {
+            padding: 15px 26px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.15s, box-shadow 0.15s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+        }
+
+        .role-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
+        .role-btn:active { transform: scale(0.97); }
+        .btn-s { background: var(--s-color); }
+        .btn-p { background: var(--p-color); }
+        .btn-o { background: var(--o-color); }
+        .btn-k { background: var(--k-color); }
+
+        /* Tab 3: Buat Kalimat dari Gambar */
+        .picture-workspace {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .picture-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .picture-frame {
+            background: #f8fafc;
+            border: 4px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        }
+
+        .picture-frame svg {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .picture-caption {
+            margin-top: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .spok-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 540px) {
+            .spok-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-card {
+            padding: 14px;
+            border-radius: 14px;
+            border-width: 3px;
+            border-style: solid;
+        }
+
+        .input-card.card-s { background: var(--s-bg); border-color: var(--s-color); }
+        .input-card.card-p { background: var(--p-bg); border-color: var(--p-color); }
+        .input-card.card-o { background: var(--o-bg); border-color: var(--o-color); }
+        .input-card.card-k { background: var(--k-bg); border-color: var(--k-color); }
+
+        .input-card label {
+            display: block;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .input-card small {
+            display: block;
+            font-size: 0.82rem;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        .input-card input {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border: 2px solid rgba(0,0,0,0.2);
+            border-radius: 10px;
+            background: white;
+            color: #0f172a;
+        }
+
+        .input-card input:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+        }
+
+        .builder-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .result-sentence-box {
+            margin-top: 16px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 3px dashed #94a3b8;
+            min-height: 76px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-sentence-box .sentence-display {
+            font-size: 1.45rem;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-top: 4px;
+        }
+
+        .token-s { color: var(--s-color); background: var(--s-bg); padding: 2px 8px; border-radius: 6px; }
+        .token-p { color: var(--p-color); background: var(--p-bg); padding: 2px 8px; border-radius: 6px; }
+        .token-o { color: var(--o-color); background: var(--o-bg); padding: 2px 8px; border-radius: 6px; }
+        .token-k { color: var(--k-color); background: var(--k-bg); padding: 2px 8px; border-radius: 6px; }
+
+        .teacher-ref-box {
+            display: none;
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            color: #065f46;
+            font-size: 1.05rem;
+        }
+
+        /* Feedback & Controls */
+        .feedback-msg {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            min-height: 44px;
+            margin-top: 16px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .feedback-success { background: #dcfce7; color: #15803d; border: 2px solid #86efac; }
+        .feedback-error { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; }
+
+        .control-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 2px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .action-btn:hover { background: #1d4ed8; }
+        .action-btn:active { transform: scale(0.98); }
+        .action-btn.secondary { background: #64748b; }
+        .action-btn.secondary:hover { background: #475569; }
+        .action-btn.warning { background: #d97706; }
+        .action-btn.warning:hover { background: #b45309; }
+        .action-btn.success { background: #16a34a; }
+        .action-btn.success:hover { background: #15803d; }
+
+        /* State Warna Terjawab */
+        .colored-s { background: var(--s-bg) !important; border-color: var(--s-color) !important; color: var(--s-color) !important; }
+        .colored-p { background: var(--p-bg) !important; border-color: var(--p-color) !important; color: var(--p-color) !important; }
+        .colored-o { background: var(--o-bg) !important; border-color: var(--o-color) !important; color: var(--o-color) !important; }
+        .colored-k { background: var(--k-bg) !important; border-color: var(--k-color) !important; color: var(--k-color) !important; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-icon">🔍</div>
+        <div>
+            <h1>DETEKTIF SPOK</h1>
+            <p>Media Interaktif Bahasa Indonesia • Kelas III SD (Fase B)</p>
+        </div>
+    </div>
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('materi', this)">1. Panduan & Contoh</button>
+        <button class="nav-btn" onclick="switchTab('detektif', this)">2. Detektif Kalimat (Acak)</button>
+        <button class="nav-btn" onclick="switchTab('gambar', this)">3. Buat Kalimat dari Gambar</button>
+    </nav>
+</header>
+
+<div class="legend-bar">
+    <div class="badge badge-s"><span class="dot" style="background: var(--s-color);"></span> SUBJEK (S) = Biru (Pelaku)</div>
+    <div class="badge badge-p"><span class="dot" style="background: var(--p-color);"></span> PREDIKAT (P) = Merah (Kegiatan)</div>
+    <div class="badge badge-o"><span class="dot" style="background: var(--o-color);"></span> OBJEK (O) = Hijau (Sasaran/Benda)</div>
+    <div class="badge badge-k"><span class="dot" style="background: var(--k-color);"></span> KETERANGAN (K) = Kuning (Waktu/Tempat)</div>
+</div>
+
+<main>
+    <!-- TAB 1: MATERI & PEMODELAN -->
+    <section id="tab-materi" class="tab-section active">
+        <div class="section-header">
+            <h2>Mengenal Unsur Kalimat S - P - O - K</h2>
+            <button class="action-btn secondary" onclick="toggleModelColors()">Tampilkan / Sembunyikan Warna Contoh</button>
+        </div>
+
+        <div class="intro-grid">
+            <div class="info-card" style="background: var(--s-bg); border-color: var(--s-color);">
+                <h3 style="color: var(--s-color);">🔵 Subjek (S)</h3>
+                <p><strong>Siapa</strong> atau apa yang melakukan kegiatan? Biasanya berupa nama orang, hewan, atau kata ganti.</p>
+            </div>
+            <div class="info-card" style="background: var(--p-bg); border-color: var(--p-color);">
+                <h3 style="color: var(--p-color);">🔴 Predikat (P)</h3>
+                <p><strong>Apa</strong> kegiatan yang dilakukan oleh subjek? Biasanya berupa kata kerja.</p>
+            </div>
+            <div class="info-card" style="background: var(--o-bg); border-color: var(--o-color);">
+                <h3 style="color: var(--o-color);">🟢 Objek (O)</h3>
+                <p><strong>Apa</strong> sasaran atau benda yang dikenai kegiatan oleh subjek?</p>
+            </div>
+            <div class="info-card" style="background: var(--k-bg); border-color: var(--k-color);">
+                <h3 style="color: var(--k-color);">🟡 Keterangan (K)</h3>
+                <p><strong>Kapan</strong> atau <strong>di mana</strong> kegiatan itu berlangsung?</p>
+            </div>
+        </div>
+
+        <div class="model-box">
+            <div class="model-emoji">🎶👦🏻</div>
+            <p style="font-size: 1.1rem; color: #475569;">Klik setiap kotak kata di bawah ini untuk membedah unsur kalimat contoh:</p>
+            <div class="model-sentence" id="model-sentence">
+                <div class="model-chunk colored-s" data-role="s" onclick="revealSingleModel(this)">
+                    Alva
+                    <small>Subjek (Pelaku)</small>
+                </div>
+                <div class="model-chunk colored-p" data-role="p" onclick="revealSingleModel(this)">
+                    memainkan
+                    <small>Predikat (Kegiatan)</small>
+                </div>
+                <div class="model-chunk colored-o" data-role="o" onclick="revealSingleModel(this)">
+                    harmonika
+                    <small>Objek (Benda)</small>
+                </div>
+                <div class="model-chunk colored-k" data-role="k" onclick="revealSingleModel(this)">
+                    tadi sore.
+                    <small>Keterangan (Waktu)</small>
+                </div>
+            </div>
+            <p style="font-size: 0.95rem; color: #64748b;"><em>Catatan Guru: Biarkan layar tab ini terbuka saat peserta didik mengerjakan LKPD cetak sebagai panduan kode warna.</em></p>
+        </div>
+    </section>
+
+    <!-- TAB 2: PERMAINAN DETEKTIF KALIMAT (SISTEM ACAK PENUH) -->
+    <section id="tab-detektif" class="tab-section">
+        <div class="section-header">
+            <h2>Misi 1: Detektif Kalimat (<span id="det-progress">Soal 1 dari 5</span>)</h2>
+            <div class="header-actions">
+                <button class="action-btn warning" onclick="initDetectiveGame(true)">🔀 Acak Ulang Soal</button>
+                <div class="score-box">Skor Kelas: <span id="det-score">0</span></div>
+            </div>
+        </div>
+
+        <div class="instruction-banner">
+            <strong>Cara Bermain (Sistem Acak Penuh):</strong> Perhatikan kotak kata yang <strong>disorot kuning (DITANYAKAN)</strong>! Diskusikan dalam kelompok, angkat <strong>Kartu Warna SPOK</strong> secara serentak, lalu perwakilan maju mengklik tombol warna yang sesuai.
+        </div>
+
+        <div class="game-illustration" id="det-emoji">🛵👨🏻</div>
+        <div class="chunks-container" id="det-chunks"></div>
+
+        <div class="role-buttons">
+            <button class="role-btn btn-s" onclick="guessRole('S')">🔵 SUBJEK (S)</button>
+            <button class="role-btn btn-p" onclick="guessRole('P')">🔴 PREDIKAT (P)</button>
+            <button class="role-btn btn-o" onclick="guessRole('O')">🟢 OBJEK (O)</button>
+            <button class="role-btn btn-k" onclick="guessRole('K')">🟡 KETERANGAN (K)</button>
+        </div>
+
+        <div class="feedback-msg" id="det-feedback"></div>
+
+        <div class="control-bar">
+            <button class="action-btn secondary" onclick="prevDetQuestion()">⬅ Soal Sebelumnya</button>
+            <button class="action-btn" onclick="nextDetQuestion()">Soal Berikutnya ➡</button>
+        </div>
+    </section>
+
+    <!-- TAB 3: BUAT KALIMAT DARI GAMBAR -->
+    <section id="tab-gambar" class="tab-section">
+        <div class="section-header">
+            <h2>Misi 2: Buat Kalimat dari Gambar (<span id="pic-progress">Gambar 1 dari 4</span>)</h2>
+            <div class="header-actions">
+                <button class="action-btn warning" onclick="pickRandomPicture()">🎲 Acak Gambar</button>
+                <button class="action-btn secondary" onclick="resetPictureInputs()">🔄 Kosongkan Kotak</button>
+            </div>
+        </div>
+
+        <div class="instruction-banner">
+            <strong>Cara Bermain:</strong> Amati gambar kegiatan di sebelah kiri! Setiap kelompok berdiskusi menyusun kalimat berpola <strong>S – P – O – K</strong> sesuai gambar, lalu perwakilan mengetikkannya ke dalam 4 kotak berwarna di sebelah kanan.
+        </div>
+
+        <div class="picture-workspace">
+            <!-- Area Gambar Ilustrasi -->
+            <div class="picture-frame">
+                <div id="pic-svg-container"></div>
+                <div class="picture-caption" id="pic-caption">Gambar 1: Kegiatan di Depan Rumah</div>
+            </div>
+
+            <!-- Area Input 4 Kotak SPOK -->
+            <div>
+                <div class="spok-form-grid">
+                    <div class="input-card card-s">
+                        <label style="color: var(--s-color);">🔵 Subjek (S)</label>
+                        <small>Siapa pelakunya?</small>
+                        <input type="text" id="inp-s" placeholder="Contoh: Ayah dan adik">
+                    </div>
+                    <div class="input-card card-p">
+                        <label style="color: var(--p-color);">🔴 Predikat (P)</label>
+                        <small>Apa kegiatannya?</small>
+                        <input type="text" id="inp-p" placeholder="Contoh: mencuci">
+                    </div>
+                    <div class="input-card card-o">
+                        <label style="color: var(--o-color);">🟢 Objek (O)</label>
+                        <small>Apa yang dikenai kegiatan?</small>
+                        <input type="text" id="inp-o" placeholder="Contoh: mobil merah">
+                    </div>
+                    <div class="input-card card-k">
+                        <label style="color: var(--k-color);">🟡 Keterangan (K)</label>
+                        <small>Di mana / kapan / bagaimana?</small>
+                        <input type="text" id="inp-k" placeholder="Contoh: di depan garasi">
+                    </div>
+                </div>
+
+                <div class="builder-actions">
+                    <button class="action-btn success" onclick="combineAndCheckSentence()">✨ Gabungkan &amp; Cek Kalimat</button>
+                    <button class="action-btn" onclick="toggleTeacherReference()">💡 Lihat Contoh Jawaban Guru</button>
+                </div>
+
+                <div class="result-sentence-box" id="pic-result-box">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Hasil Kalimat Utuh Kelompok:</span>
+                    <div class="sentence-display" id="pic-sentence-output" style="color: #94a3b8;">Isi keempat kotak di atas, lalu klik "Gabungkan &amp; Cek Kalimat"...</div>
+                </div>
+
+                <div class="teacher-ref-box" id="pic-teacher-ref"></div>
+            </div>
+        </div>
+
+        <div class="control-bar">
+            <button class="action-btn secondary" onclick="prevPicture()">⬅ Gambar Sebelumnya</button>
+            <button class="action-btn" onclick="nextPicture()">Gambar Berikutnya ➡</button>
+        </div>
+    </section>
+</main>
+
+<script>
+    // ==========================================
+    // UTILITAS PENGACAKAN (FISHER-YATES SHUFFLE)
+    // ==========================================
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // ==========================================
+    // NAVIGASI TAB
+    // ==========================================
+    function switchTab(tabName, btn) {
+        document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + tabName).classList.add('active');
+        btn.classList.add('active');
+
+        // Wajib acak ulang soal setiap kali Tab Detektif Kalimat dibuka
+        if (tabName === 'detektif') {
+            initDetectiveGame(false);
+        }
+    }
+
+    // ==========================================
+    // TAB 1: PEMODELAN INTERAKTIF
+    // ==========================================
+    let modelVisible = true;
+    function toggleModelColors() {
+        modelVisible = !modelVisible;
+        document.querySelectorAll('.model-chunk').forEach(el => {
+            const role = el.getAttribute('data-role');
+            if (modelVisible) {
+                el.classList.add('colored-' + role);
+                el.querySelector('small').style.visibility = 'visible';
+            } else {
+                el.classList.remove('colored-' + role);
+                el.querySelector('small').style.visibility = 'hidden';
+            }
+        });
+    }
+
+    function revealSingleModel(el) {
+        const role = el.getAttribute('data-role');
+        el.classList.toggle('colored-' + role);
+        const small = el.querySelector('small');
+        small.style.visibility = (small.style.visibility === 'hidden') ? 'visible' : 'hidden';
+    }
+
+    // ==========================================
+    // TAB 2: DETEKTIF KALIMAT (SISTEM ACAK PENUH)
+    // ==========================================
+    const rawDetectiveBank = [
+        {
+            emoji: "🛵👨🏻",
+            parts: [
+                { text: "Ayah", role: "S" },
+                { text: "mengendarai", role: "P" },
+                { text: "motor", role: "O" },
+                { text: "ke kantor.", role: "K" }
+            ]
+        },
+        {
+            emoji: "🎒👧🏻",
+            parts: [
+                { text: "Siti", role: "S" },
+                { text: "menaruh", role: "P" },
+                { text: "tas", role: "O" },
+                { text: "di meja.", role: "K" }
+            ]
+        },
+        {
+            emoji: "🍲👩🏻",
+            parts: [
+                { text: "Ibu", role: "S" },
+                { text: "memasak", role: "P" },
+                { text: "sayur", role: "O" },
+                { text: "di dapur.", role: "K" }
+            ]
+        },
+        {
+            emoji: "⚽👦🏻👦🏽",
+            parts: [
+                { text: "Mereka", role: "S" },
+                { text: "bermain", role: "P" },
+                { text: "bola", role: "O" },
+                { text: "di lapangan.", role: "K" }
+            ]
+        },
+        {
+            emoji: "🥛👶🏻",
+            parts: [
+                { text: "Adik", role: "S" },
+                { text: "minum", role: "P" },
+                { text: "susu", role: "O" },
+                { text: "setiap pagi.", role: "K" }
+            ]
+        }
+    ];
+
+    let activeDetectiveQuestions = [];
+    let currentDetIdx = 0;
+    let selectedPartIdx = 0;
+    let detScore = 0;
+
+    function initDetectiveGame(resetScore = false) {
+        if (resetScore) {
+            detScore = 0;
+            document.getElementById('det-score').textContent = detScore;
+        }
+        // Acak urutan ke-5 soal dan acak urutan penanyaan unsur di dalam tiap soal
+        activeDetectiveQuestions = shuffleArray(rawDetectiveBank).map(item => {
+            const clonedParts = item.parts.map(p => ({ ...p, solved: false }));
+            const randomAskOrder = shuffleArray([0, 1, 2, 3]);
+            return {
+                emoji: item.emoji,
+                parts: clonedParts,
+                askOrder: randomAskOrder
+            };
+        });
+
+        currentDetIdx = 0;
+        selectedPartIdx = activeDetectiveQuestions[0].askOrder[0];
+        const fb = document.getElementById('det-feedback');
+        fb.textContent = '';
+        fb.className = 'feedback-msg';
+        renderDetective();
+    }
+
+    function getNextRandomUnsolvedIndex(q) {
+        return q.askOrder.find(idx => !q.parts[idx].solved);
+    }
+
+    function renderDetective() {
+        const q = activeDetectiveQuestions[currentDetIdx];
+        document.getElementById('det-progress').textContent = `Soal ${currentDetIdx + 1} dari ${activeDetectiveQuestions.length}`;
+        document.getElementById('det-emoji').textContent = q.emoji;
+
+        const container = document.getElementById('det-chunks');
+        container.innerHTML = '';
+
+        if (q.parts[selectedPartIdx] && q.parts[selectedPartIdx].solved) {
+            const nextIdx = getNextRandomUnsolvedIndex(q);
+            if (nextIdx !== undefined) selectedPartIdx = nextIdx;
+        }
+
+        const roleNames = { S: 'Subjek (S)', P: 'Predikat (P)', O: 'Objek (O)', K: 'Keterangan (K)' };
+
+        q.parts.forEach((part, idx) => {
+            const card = document.createElement('div');
+            card.className = 'word-card';
+            const isTarget = (idx === selectedPartIdx && !part.solved);
+            if (isTarget) card.classList.add('target-highlight');
+            if (part.solved) card.classList.add('colored-' + part.role.toLowerCase());
+
+            card.innerHTML = `
+                ${isTarget ? '<span class="target-badge">DITANYAKAN</span>' : ''}
+                ${part.text}
+                <span class="role-tag">${part.solved ? roleNames[part.role] : '?'}</span>
+            `;
+            card.onclick = () => {
+                if (!part.solved) {
+                    selectedPartIdx = idx;
+                    renderDetective();
+                }
+            };
+            container.appendChild(card);
+        });
+    }
+
+    function guessRole(chosenRole) {
+        const q = activeDetectiveQuestions[currentDetIdx];
+        const target = q.parts[selectedPartIdx];
+        const fb = document.getElementById('det-feedback');
+
+        if (!target || target.solved) {
+            fb.className = 'feedback-msg feedback-success';
+            fb.textContent = 'Semua unsur pada kalimat ini sudah ditemukan! Klik "Soal Berikutnya".';
+            return;
+        }
+
+        const roleLabels = { S: 'Subjek (Pelaku)', P: 'Predikat (Kegiatan)', O: 'Objek (Sasaran)', K: 'Keterangan' };
+
+        if (target.role === chosenRole) {
+            target.solved = true;
+            detScore += 5;
+            document.getElementById('det-score').textContent = detScore;
+            fb.className = 'feedback-msg feedback-success';
+
+            const nextIdx = getNextRandomUnsolvedIndex(q);
+            if (nextIdx !== undefined) {
+                selectedPartIdx = nextIdx;
+                fb.textContent = `🎉 Hebat! "${target.text}" adalah ${roleLabels[chosenRole]}. Sekarang tebak kata berikutnya yang disorot!`;
+            } else {
+                fb.textContent = '🌟 Luar biasa! Semua unsur S-P-O-K pada kalimat ini berhasil dipecahkan!';
+            }
+            renderDetective();
+        } else {
+            fb.className = 'feedback-msg feedback-error';
+            fb.textContent = `Belum tepat! Coba diskusikan lagi, apa peran kata "${target.text}" dalam kalimat ini?`;
+        }
+    }
+
+    function nextDetQuestion() {
+        if (currentDetIdx < activeDetectiveQuestions.length - 1) {
+            currentDetIdx++;
+            const nextQ = activeDetectiveQuestions[currentDetIdx];
+            const nextUnsolved = getNextRandomUnsolvedIndex(nextQ);
+            selectedPartIdx = nextUnsolved !== undefined ? nextUnsolved : 0;
+            const fb = document.getElementById('det-feedback');
+            fb.textContent = '';
+            fb.className = 'feedback-msg';
+            renderDetective();
+        }
+    }
+
+    function prevDetQuestion() {
+        if (currentDetIdx > 0) {
+            currentDetIdx--;
+            const prevQ = activeDetectiveQuestions[currentDetIdx];
+            const nextUnsolved = getNextRandomUnsolvedIndex(prevQ);
+            selectedPartIdx = nextUnsolved !== undefined ? nextUnsolved : 0;
+            const fb = document.getElementById('det-feedback');
+            fb.textContent = '';
+            fb.className = 'feedback-msg';
+            renderDetective();
+        }
+    }
+
+    // ==========================================
+    // TAB 3: BUAT KALIMAT DARI GAMBAR (4 ILUSTRASI)
+    // ==========================================
+    const picturePrompts = [
+        {
+            caption: "Gambar 1: Kegiatan Mencuci Mobil di Depan Garasi",
+            refS: "Ayah dan adik",
+            refP: "mencuci",
+            refO: "mobil merah",
+            refK: "di depan garasi rumah",
+            refFull: "Ayah dan adik mencuci mobil merah di depan garasi rumah.",
+            svg: `
+            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Langit & Rumput -->
+                <rect width="600" height="295" fill="#bae6fd"/>
+                <rect y="295" width="600" height="105" fill="#84cc16"/>
+                <rect y="280" width="600" height="25" fill="#64748b"/>
+                <!-- Awan -->
+                <g fill="#ffffff" opacity="0.9">
+                    <circle cx="95" cy="65" r="24"/><circle cx="122" cy="60" r="28"/><circle cx="150" cy="66" r="22"/>
+                    <circle cx="445" cy="55" r="22"/><circle cx="472" cy="50" r="26"/><circle cx="498" cy="56" r="20"/>
+                </g>
+                <!-- Dinding & Garasi Rumah -->
+                <polygon points="0,70 165,135 165,280 0,280" fill="#d6ccc2"/>
+                <rect x="165" y="105" width="435" height="175" fill="#a8a29e"/>
+                <rect x="160" y="95" width="440" height="14" fill="#78716c"/>
+                <!-- Pintu Garasi -->
+                <rect x="200" y="128" width="355" height="152" fill="#6b5b53" rx="4"/>
+                <g stroke="#574841" stroke-width="4">
+                    <line x1="205" y1="150" x2="550" y2="150"/>
+                    <line x1="205" y1="175" x2="550" y2="175"/>
+                    <line x1="205" y1="200" x2="550" y2="200"/>
+                    <line x1="205" y1="225" x2="550" y2="225"/>
+                    <line x1="205" y1="250" x2="550" y2="250"/>
+                </g>
+                <!-- Semak Hijau -->
+                <ellipse cx="48" cy="255" rx="34" ry="42" fill="#65a30d"/>
+                <ellipse cx="105" cy="260" rx="28" ry="34" fill="#4d7c0f"/>
+                <!-- Ayah (Baju Putih) -->
+                <g>
+                    <!-- Kaki -->
+                    <rect x="235" y="235" width="14" height="52" fill="#334155" rx="5"/>
+                    <rect x="255" y="235" width="14" height="52" fill="#334155" rx="5"/>
+                    <ellipse cx="238" cy="288" rx="12" ry="6" fill="#0f172a"/>
+                    <ellipse cx="266" cy="288" rx="12" ry="6" fill="#0f172a"/>
+                    <!-- Badan -->
+                    <rect x="230" y="182" width="44" height="58" fill="#f8fafc" rx="10"/>
+                    <!-- Lengan Kanan memegang spons -->
+                    <path d="M232,192 L195,225" stroke="#fdba74" stroke-width="12" stroke-linecap="round"/>
+                    <!-- Kepala -->
+                    <circle cx="252" cy="160" r="20" fill="#fdba74"/>
+                    <path d="M232,155 Q235,134 255,136 Q272,136 272,155 Q265,146 252,147 Q240,146 232,155 Z" fill="#451a03"/>
+                    <circle cx="246" cy="158" r="2.2" fill="#1e293b"/>
+                    <circle cx="258" cy="158" r="2.2" fill="#1e293b"/>
+                    <path d="M247,167 Q252,172 257,167" stroke="#b91c1c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </g>
+                <!-- Mobil Merah -->
+                <g>
+                    <!-- Bodi Atas & Kaca -->
+                    <path d="M245,212 L285,172 L455,172 L495,212 Z" fill="#ef4444"/>
+                    <polygon points="288,178 362,178 362,210 258,210" fill="#7dd3fc"/>
+                    <polygon points="374,178 448,178 480,210 374,210" fill="#7dd3fc"/>
+                    <!-- Bodi Bawah -->
+                    <rect x="175" y="210" width="355" height="58" rx="16" fill="#dc2626"/>
+                    <rect x="175" y="246" width="355" height="12" fill="#991b1b"/>
+                    <!-- Lampu Depan & Gril -->
+                    <rect x="177" y="220" width="22" height="16" rx="4" fill="#fef08a"/>
+                    <rect x="205" y="222" width="38" height="14" rx="3" fill="#334155"/>
+                    <!-- Roda -->
+                    <circle cx="242" cy="268" r="26" fill="#1e293b"/>
+                    <circle cx="242" cy="268" r="13" fill="#cbd5e1"/>
+                    <circle cx="458" cy="268" r="26" fill="#1e293b"/>
+                    <circle cx="458" cy="268" r="13" fill="#cbd5e1"/>
+                    <!-- Busa Sabun & Spons Kuning -->
+                    <rect x="186" y="206" width="24" height="12" rx="4" fill="#facc15"/>
+                    <g fill="#ffffff" opacity="0.92">
+                        <circle cx="192" cy="208" r="9"/><circle cx="206" cy="205" r="11"/>
+                        <circle cx="220" cy="209" r="8"/><circle cx="182" cy="212" r="7"/>
+                    </g>
+                </g>
+                <!-- Adik Laki-laki & Selang Air -->
+                <g>
+                    <!-- Selang hitam -->
+                    <path d="M12,300 Q55,295 85,250" stroke="#1e293b" stroke-width="6" fill="none"/>
+                    <!-- Kaki -->
+                    <rect x="58" y="264" width="10" height="32" fill="#334155" rx="4"/>
+                    <rect x="74" y="264" width="10" height="32" fill="#334155" rx="4"/>
+                    <!-- Baju Biru -->
+                    <rect x="54" y="228" width="34" height="40" fill="#0284c7" rx="8"/>
+                    <!-- Kepala -->
+                    <circle cx="71" cy="208" r="17" fill="#fdba74"/>
+                    <path d="M54,203 Q58,186 73,187 Q88,187 88,203 Q80,196 71,197 Q62,196 54,203 Z" fill="#451a03"/>
+                    <circle cx="67" cy="207" r="2" fill="#1e293b"/>
+                    <circle cx="77" cy="207" r="2" fill="#1e293b"/>
+                    <path d="M67,214 Q71,218 76,214" stroke="#b91c1c" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <!-- Lengan & Semprotan -->
+                    <path d="M84,236 L108,236" stroke="#fdba74" stroke-width="9" stroke-linecap="round"/>
+                    <rect x="104" y="228" width="16" height="10" rx="2" fill="#334155"/>
+                    <!-- Semburan Air -->
+                    <path d="M120,232 Q158,215 190,208 L188,218 Q158,225 120,235 Z" fill="#e0f2fe" opacity="0.85"/>
+                </g>
+            </svg>`
+        },
+        {
+            caption: "Gambar 2: Bermain Sepak Bola di Lapangan",
+            refS: "Anak-anak",
+            refP: "bermain",
+            refO: "sepak bola",
+            refK: "di lapangan",
+            refFull: "Anak-anak bermain sepak bola di lapangan.",
+            svg: `
+            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Langit & Lapangan -->
+                <rect width="600" height="255" fill="#7dd3fc"/>
+                <ellipse cx="300" cy="330" rx="420" ry="135" fill="#84cc16"/>
+                <!-- Awan -->
+                <g fill="#ffffff" opacity="0.92">
+                    <circle cx="110" cy="60" r="24"/><circle cx="140" cy="55" r="28"/><circle cx="170" cy="62" r="22"/>
+                    <circle cx="430" cy="65" r="22"/><circle cx="460" cy="58" r="28"/><circle cx="490" cy="65" r="24"/>
+                    <ellipse cx="300" cy="240" rx="135" ry="45" fill="#f0f9ff"/>
+                </g>
+                <!-- Garis Lapangan -->
+                <ellipse cx="300" cy="315" rx="130" ry="42" fill="none" stroke="#ffffff" stroke-width="4"/>
+                <line x1="20" y1="315" x2="580" y2="315" stroke="#ffffff" stroke-width="4"/>
+                <!-- Gawang & Kiper -->
+                <g>
+                    <rect x="230" y="175" width="140" height="75" fill="none" stroke="#1e3a8a" stroke-width="6"/>
+                    <g stroke="#94a3b8" stroke-width="1.5">
+                        <line x1="250" y1="175" x2="250" y2="250"/><line x1="270" y1="175" x2="270" y2="250"/>
+                        <line x1="290" y1="175" x2="290" y2="250"/><line x1="310" y1="175" x2="310" y2="250"/>
+                        <line x1="330" y1="175" x2="330" y2="250"/><line x1="350" y1="175" x2="350" y2="250"/>
+                        <line x1="230" y1="195" x2="370" y2="195"/><line x1="230" y1="215" x2="370" y2="215"/>
+                        <line x1="230" y1="235" x2="370" y2="235"/>
+                    </g>
+                    <!-- Kiper Kecil -->
+                    <circle cx="300" cy="205" r="11" fill="#fdba74"/>
+                    <path d="M289,200 L315,200 L308,193 L292,193 Z" fill="#facc15"/>
+                    <rect x="291" y="216" width="18" height="22" rx="4" fill="#facc15"/>
+                    <rect x="291" y="238" width="18" height="10" fill="#0284c7"/>
+                </g>
+                <!-- Pemain 1 (Kiri - Kaos Biru & Ikat Kepala) -->
+                <g>
+                    <!-- Kaki -->
+                    <path d="M162,272 L138,312" stroke="#fdba74" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M188,272 L212,315" stroke="#fdba74" stroke-width="12" stroke-linecap="round"/>
+                    <ellipse cx="132" cy="316" rx="14" ry="7" fill="#0f172a"/>
+                    <ellipse cx="218" cy="318" rx="14" ry="7" fill="#0f172a"/>
+                    <!-- Celana & Baju Biru -->
+                    <rect x="150" y="250" width="52" height="28" rx="8" fill="#0284c7"/>
+                    <rect x="148" y="195" width="56" height="58" rx="14" fill="#0ea5e9"/>
+                    <rect x="148" y="216" width="56" height="12" fill="#e0f2fe"/>
+                    <!-- Kepala & Rambut Keriting -->
+                    <circle cx="176" cy="145" r="42" fill="#fdba74"/>
+                    <path d="M132,135 Q125,95 160,92 Q180,82 205,95 Q228,105 218,138 Z" fill="#451a03"/>
+                    <!-- Ikat Kepala Biru -->
+                    <rect x="134" y="114" width="84" height="14" rx="6" fill="#06b6d4"/>
+                    <circle cx="164" cy="145" r="4" fill="#1e293b"/>
+                    <circle cx="192" cy="145" r="4" fill="#1e293b"/>
+                    <path d="M168,162 Q180,175 192,162 Z" fill="#ef4444"/>
+                </g>
+                <!-- Bola Sepak -->
+                <g transform="translate(275, 305)">
+                    <circle cx="0" cy="0" r="28" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                    <polygon points="0,-12 11,-4 7,9 -7,9 -11,-4" fill="#1e293b"/>
+                    <polygon points="0,-28 8,-22 -8,-22" fill="#1e293b"/>
+                    <polygon points="26,-8 20,4 25,12" fill="#1e293b"/>
+                    <polygon points="-26,-8 -20,4 -25,12" fill="#1e293b"/>
+                </g>
+                <!-- Pemain 2 (Kanan - Kaos Merah Kuning) -->
+                <g>
+                    <!-- Kaki Menendang -->
+                    <path d="M398,280 L345,272" stroke="#fdba74" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M415,288 L392,322" stroke="#fdba74" stroke-width="12" stroke-linecap="round"/>
+                    <ellipse cx="338" cy="272" rx="7" ry="14" fill="#0f172a"/>
+                    <ellipse cx="386" cy="326" rx="14" ry="7" fill="#0f172a"/>
+                    <!-- Baju & Celana Merah -->
+                    <rect x="392" y="262" width="48" height="30" rx="8" fill="#dc2626"/>
+                    <rect x="396" y="212" width="52" height="54" rx="12" fill="#ef4444"/>
+                    <rect x="396" y="232" width="52" height="12" fill="#facc15"/>
+                    <!-- Lengan Terentang -->
+                    <path d="M396,222 L362,202" stroke="#fdba74" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M448,222 L482,205" stroke="#fdba74" stroke-width="11" stroke-linecap="round"/>
+                    <!-- Kepala -->
+                    <circle cx="426" cy="172" r="38" fill="#fdba74"/>
+                    <path d="M388,166 Q392,130 432,132 Q466,134 464,172 Q450,154 426,156 Q405,155 388,166 Z" fill="#78350f"/>
+                    <circle cx="412" cy="172" r="3.5" fill="#1e293b"/>
+                    <circle cx="438" cy="172" r="3.5" fill="#1e293b"/>
+                    <path d="M416,188 Q426,200 436,188 Z" fill="#dc2626"/>
+                </g>
+            </svg>`
+        },
+        {
+            caption: "Gambar 3: Memasak di Dapur",
+            refS: "Ibu",
+            refP: "memasak",
+            refO: "sup sayuran",
+            refK: "di dapur",
+            refFull: "Ibu memasak sup sayuran di dapur.",
+            svg: `
+            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Dinding Dapur Pink Lembut -->
+                <rect width="600" height="400" fill="#fdf2f8"/>
+                <!-- Garis Bata Dinding -->
+                <g stroke="#fbcfe8" stroke-width="2">
+                    <line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="120" x2="600" y2="120"/>
+                    <line x1="0" y1="180" x2="600" y2="180"/><line x1="0" y1="240" x2="600" y2="240"/>
+                </g>
+                <!-- Rak Dinding Atas -->
+                <rect x="65" y="75" width="235" height="12" rx="4" fill="#d97706"/>
+                <!-- Peralatan di Rak Atas -->
+                <rect x="95" y="38" width="26" height="37" rx="4" fill="#5eead4"/>
+                <ellipse cx="165" cy="63" rx="22" ry="12" fill="#38bdf8"/>
+                <rect x="215" y="42" width="42" height="33" rx="6" fill="#60a5fa"/>
+                <rect x="228" y="36" width="16" height="6" rx="2" fill="#2563eb"/>
+                <!-- Rak Dinding Bawah -->
+                <rect x="65" y="148" width="235" height="12" rx="4" fill="#d97706"/>
+                <rect x="90" y="118" width="36" height="30" rx="4" fill="#34d399"/>
+                <line x1="126" y1="125" x2="152" y2="125" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+                <rect x="220" y="114" width="48" height="34" rx="6" fill="#9a3412"/>
+                <!-- Sosok Ibu / Kakak Perempuan Berbaju Oranye -->
+                <g>
+                    <!-- Rambut Panjang Belakang -->
+                    <path d="M362,120 Q355,240 375,325 L485,325 Q505,240 468,120 Z" fill="#5c3a21"/>
+                    <!-- Baju Oranye -->
+                    <path d="M368,195 Q415,182 458,200 L472,325 L362,325 Z" fill="#f97316"/>
+                    <!-- Leher & Kepala -->
+                    <rect x="404" y="166" width="20" height="28" rx="8" fill="#fed7aa"/>
+                    <circle cx="414" cy="135" r="38" fill="#fed7aa"/>
+                    <!-- Rambut Depan -->
+                    <path d="M376,132 Q382,92 420,94 Q455,96 452,135 Q436,112 414,115 Q392,115 376,132 Z" fill="#5c3a21"/>
+                    <circle cx="400" cy="135" r="3.5" fill="#1e293b"/>
+                    <circle cx="426" cy="135" r="3.5" fill="#1e293b"/>
+                    <path d="M404,150 Q414,159 424,150" stroke="#e11d48" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <!-- Lengan Mengaduk -->
+                    <path d="M372,215 L312,248 L285,205" stroke="#fed7aa" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <!-- Uap Masakan -->
+                <path d="M185,270 Q165,225 190,195 Q215,175 200,150 Q235,175 225,215 Q215,245 215,270 Z" fill="#ffffff" opacity="0.85"/>
+                <!-- Sendok Kayu -->
+                <line x1="292" y1="192" x2="232" y2="275" stroke="#92400e" stroke-width="9" stroke-linecap="round"/>
+                <ellipse cx="228" cy="278" rx="14" ry="18" fill="#92400e"/>
+                <!-- Panci Besar Berisi Sup -->
+                <g>
+                    <ellipse cx="205" cy="285" rx="85" ry="14" fill="#ecfccb"/>
+                    <circle cx="175" cy="284" r="4" fill="#f97316"/>
+                    <circle cx="205" cy="287" r="4" fill="#22c55e"/>
+                    <circle cx="235" cy="283" r="4" fill="#f97316"/>
+                    <path d="M120,285 Q120,326 205,326 Q290,326 290,285 Z" fill="#94a3b8"/>
+                    <rect x="98" y="290" width="24" height="10" rx="5" fill="#475569"/>
+                    <rect x="288" y="290" width="24" height="10" rx="5" fill="#475569"/>
+                </g>
+                <!-- Meja Dapur -->
+                <rect x="55" y="324" width="490" height="22" rx="8" fill="#f59e0b"/>
+                <rect x="75" y="346" width="450" height="54" fill="#fbbf24"/>
+            </svg>`
+        },
+        {
+            caption: "Gambar 4: Membaca Buku di Perpustakaan",
+            refS: "Budi",
+            refP: "membaca",
+            refO: "buku cerita",
+            refK: "di perpustakaan",
+            refFull: "Budi membaca buku cerita di perpustakaan.",
+            svg: `
+            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Latar Perpustakaan -->
+                <rect width="600" height="400" fill="#fefce8"/>
+                <!-- Rak Buku Besar -->
+                <rect x="35" y="25" width="530" height="310" fill="#5c3a21" rx="6"/>
+                <rect x="52" y="42" width="240" height="82" fill="#fffbeb"/>
+                <rect x="308" y="42" width="240" height="82" fill="#fffbeb"/>
+                <rect x="52" y="138" width="240" height="82" fill="#fffbeb"/>
+                <rect x="308" y="138" width="240" height="82" fill="#fffbeb"/>
+                <rect x="52" y="234" width="240" height="82" fill="#fffbeb"/>
+                <rect x="308" y="234" width="240" height="82" fill="#fffbeb"/>
+                <!-- Deretan Buku Berwarna di Rak -->
+                <g>
+                    <rect x="62" y="56" width="16" height="68" fill="#ef4444"/><rect x="80" y="62" width="14" height="62" fill="#3b82f6"/>
+                    <rect x="96" y="52" width="18" height="72" fill="#10b981"/><rect x="116" y="60" width="15" height="64" fill="#f59e0b"/>
+                    <rect x="133" y="55" width="16" height="69" fill="#6366f1"/><rect x="151" y="64" width="14" height="60" fill="#ec4899"/>
+                    <rect x="320" y="56" width="16" height="68" fill="#0284c7"/><rect x="338" y="60" width="16" height="64" fill="#eab308"/>
+                    <rect x="356" y="52" width="18" height="72" fill="#dc2626"/><rect x="376" y="62" width="15" height="62" fill="#16a34a"/>
+                    <rect x="460" y="152" width="16" height="68" fill="#2563eb"/><rect x="478" y="158" width="16" height="62" fill="#f97316"/>
+                    <rect x="496" y="150" width="18" height="70" fill="#0d9488"/><rect x="516" y="160" width="16" height="60" fill="#e11d48"/>
+                </g>
+                <!-- Tumpukan Buku di Lantai -->
+                <g>
+                    <rect x="135" y="268" width="95" height="18" rx="4" fill="#dc2626"/>
+                    <rect x="140" y="286" width="90" height="16" rx="4" fill="#facc15"/>
+                    <rect x="132" y="302" width="98" height="16" rx="4" fill="#22c55e"/>
+                    <rect x="138" y="318" width="92" height="18" rx="4" fill="#2563eb"/>
+                    <rect x="345" y="294" width="88" height="18" rx="4" fill="#0284c7"/>
+                    <rect x="340" y="312" width="94" height="20" rx="4" fill="#16a34a"/>
+                </g>
+                <!-- Anak Laki-laki Berkacamata & Rambut Keriting -->
+                <g>
+                    <!-- Kaki & Sepatu Merah -->
+                    <path d="M235,305 L335,305 L315,342 L220,342 Z" fill="#3b82f6"/>
+                    <rect x="180" y="328" width="44" height="22" rx="10" fill="#ef4444"/>
+                    <rect x="180" y="344" width="44" height="7" rx="3" fill="#ffffff"/>
+                    <rect x="322" y="332" width="44" height="22" rx="10" fill="#ef4444"/>
+                    <rect x="322" y="348" width="44" height="7" rx="3" fill="#ffffff"/>
+                    <!-- Baju Putih & Overall Biru -->
+                    <rect x="225" y="225" width="82" height="82" rx="16" fill="#ffffff"/>
+                    <rect x="235" y="245" width="62" height="62" rx="10" fill="#3b82f6"/>
+                    <rect x="240" y="225" width="12" height="26" fill="#2563eb"/>
+                    <rect x="280" y="225" width="12" height="26" fill="#2563eb"/>
+                    <!-- Rambut Keriting -->
+                    <g fill="#291d18">
+                        <circle cx="222" cy="155" r="24"/><circle cx="235" cy="125" r="26"/>
+                        <circle cx="268" cy="118" r="28"/><circle cx="300" cy="128" r="26"/>
+                        <circle cx="314" cy="158" r="24"/><circle cx="245" cy="145" r="24"/>
+                        <circle cx="288" cy="145" r="24"/>
+                    </g>
+                    <!-- Kepala & Kacamata Bulat -->
+                    <circle cx="268" cy="175" r="42" fill="#c68642"/>
+                    <circle cx="254" cy="176" r="14" fill="#ffffff" stroke="#451a03" stroke-width="3.5"/>
+                    <circle cx="286" cy="176" r="14" fill="#ffffff" stroke="#451a03" stroke-width="3.5"/>
+                    <line x1="268" y1="176" x2="272" y2="176" stroke="#451a03" stroke-width="3.5"/>
+                    <circle cx="256" cy="177" r="4.5" fill="#1e293b"/>
+                    <circle cx="284" cy="177" r="4.5" fill="#1e293b"/>
+                    <path d="M262,198 Q270,206 278,198" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <!-- Buku Terbuka yang Dipegang -->
+                    <polygon points="245,258 310,272 310,318 238,300" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+                    <polygon points="375,258 310,272 310,318 382,300" fill="#fde68a" stroke="#92400e" stroke-width="3"/>
+                </g>
+            </svg>`
+        }
+    ];
+
+    let currentPicIdx = 0;
+
+    function renderPicturePrompt() {
+        const item = picturePrompts[currentPicIdx];
+        document.getElementById('pic-progress').textContent = `Gambar ${currentPicIdx + 1} dari ${picturePrompts.length}`;
+        document.getElementById('pic-svg-container').innerHTML = item.svg;
+        document.getElementById('pic-caption').textContent = item.caption;
+        resetPictureInputs();
+    }
+
+    function resetPictureInputs() {
+        document.getElementById('inp-s').value = '';
+        document.getElementById('inp-p').value = '';
+        document.getElementById('inp-o').value = '';
+        document.getElementById('inp-k').value = '';
+
+        const out = document.getElementById('pic-sentence-output');
+        out.style.color = '#94a3b8';
+        out.innerHTML = 'Isi keempat kotak di atas, lalu klik "Gabungkan &amp; Cek Kalimat"...';
+
+        const box = document.getElementById('pic-result-box');
+        box.style.borderColor = '#94a3b8';
+        box.style.background = '#f8fafc';
+
+        const refBox = document.getElementById('pic-teacher-ref');
+        refBox.style.display = 'none';
+    }
+
+    function capitalizeFirst(str) {
+        const clean = str.trim();
+        if (!clean) return '';
+        return clean.charAt(0).toUpperCase() + clean.slice(1);
+    }
+
+    function combineAndCheckSentence() {
+        const sRaw = document.getElementById('inp-s').value.trim();
+        const pRaw = document.getElementById('inp-p').value.trim();
+        const oRaw = document.getElementById('inp-o').value.trim();
+        const kRaw = document.getElementById('inp-k').value.trim();
+
+        const out = document.getElementById('pic-sentence-output');
+        const box = document.getElementById('pic-result-box');
+
+        if (!sRaw || !pRaw || !oRaw || !kRaw) {
+            box.style.borderColor = '#dc2626';
+            box.style.background = '#fef2f2';
+            out.style.color = '#b91c1c';
+            out.innerHTML = '⚠️ Lengkapi keempat kotak <strong>Subjek, Predikat, Objek, dan Keterangan</strong> terlebih dahulu!';
+            return;
+        }
+
+        const sCap = capitalizeFirst(sRaw);
+        const kClean = kRaw.replace(/\.+$/, '');
+
+        box.style.borderColor = '#16a34a';
+        box.style.background = '#f0fdf4';
+        out.style.color = '#0f172a';
+        out.innerHTML = `
+            <span class="token-s" title="Subjek">${sCap}</span>
+            <span class="token-p" title="Predikat">${pRaw}</span>
+            <span class="token-o" title="Objek">${oRaw}</span>
+            <span class="token-k" title="Keterangan">${kClean}.</span>
+            <div style="font-size: 0.92rem; font-weight: 700; color: #15803d; margin-top: 8px;">
+                ✅ Hebat! Kalimat kelompok sudah tersusun lengkap dengan pola S – P – O – K!
+            </div>
+        `;
+    }
+
+    function toggleTeacherReference() {
+        const refBox = document.getElementById('pic-teacher-ref');
+        const item = picturePrompts[currentPicIdx];
+        if (refBox.style.display === 'block') {
+            refBox.style.display = 'none';
+        } else {
+            refBox.style.display = 'block';
+            refBox.innerHTML = `
+                <strong>💡 Contoh Kalimat Referensi Guru:</strong><br>
+                <span style="font-size: 1.2rem; font-weight: 800;">"${item.refFull}"</span><br>
+                <small><strong>S:</strong> ${item.refS} | <strong>P:</strong> ${item.refP} | <strong>O:</strong> ${item.refO} | <strong>K:</strong> ${item.refK}</small>
+            `;
+        }
+    }
+
+    function nextPicture() {
+        currentPicIdx = (currentPicIdx + 1) % picturePrompts.length;
+        renderPicturePrompt();
+    }
+
+    function prevPicture() {
+        currentPicIdx = (currentPicIdx - 1 + picturePrompts.length) % picturePrompts.length;
+        renderPicturePrompt();
+    }
+
+    function pickRandomPicture() {
+        if (picturePrompts.length <= 1) return;
+        let nextIdx = currentPicIdx;
+        while (nextIdx === currentPicIdx) {
+            nextIdx = Math.floor(Math.random() * picturePrompts.length);
+        }
+        currentPicIdx = nextIdx;
+        renderPicturePrompt();
+    }
+
+    // Inisialisasi awal saat halaman dibuka
+    initDetectiveGame(true);
+    renderPicturePrompt();
+</script>
+
+</body>
+</html>
